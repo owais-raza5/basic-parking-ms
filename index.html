@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Management System</title>
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav class="navigation-bar">
+        <h1 class="logo">
+            Parking Management System
+        </h1>
+        <div class="btn-wrapper">
+            <button class="btn-primary" id="checkInBtn">Check In</button>
+            <button class="btn-secondary" id="checkoutBtn">Checkout</button>
+        </div>
+    </nav>
+
+    <main class="slots-container" id="slotsContainer">
+    </main>
+
+    <div id="checkInModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeCheckIn">&times;</span>
+            <h2 class="modal-title">Check In Vehicle</h2>
+            <form id="checkInForm">
+                <div class="form-group">
+                    <label for="slotSelect">Select Slot:</label>
+                    <select id="slotSelect" required>
+                        <option value="">-- Choose an empty slot --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="ownerName">Car Owner Name:</label>
+                    <input type="text" id="ownerName" placeholder="Enter owner name" required>
+                </div>
+                <div class="form-group">
+                    <label for="carNumber">Car Number:</label>
+                    <input type="text" id="carNumber" placeholder="Enter car number" required>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">Owner Phone Number:</label>
+                    <input type="tel" id="phoneNumber" placeholder="Enter phone number" required>
+                </div>
+                <button type="submit" class="submit-btn">Check In</button>
+            </form>
+            <div id="secretIdDisplay" class="secret-id-display" style="display: none;">
+                <h3>Check-In Successful!</h3>
+                <p>Your Secret ID is:</p>
+                <div class="secret-id-box" id="secretIdBox"></div>
+                <p class="warning-text">Please save this ID. You'll need it for checkout!</p>
+                <button class="close-btn" id="closeAfterCheckIn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="closeCheckout">&times;</span>
+            <h2 class="modal-title">Checkout Vehicle</h2>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="checkoutSlotSelect">Select Slot:</label>
+                    <select id="checkoutSlotSelect" required>
+                        <option value="">-- Choose a filled slot --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="secretId">Enter 4-Digit Secret ID:</label>
+                    <input type="text" id="secretId" placeholder="Enter secret ID" maxlength="4" pattern="[0-9]{4}"
+                        required>
+                </div>
+                <button type="submit" class="submit-btn">Checkout</button>
+            </form>
+            <div id="checkoutMessage" class="message-display" style="display: none;"></div>
+        </div>
+    </div>
+
+    <div id="pageLoader">
+        <div class="loader">
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+            <div class="loader-square"></div>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
